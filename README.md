@@ -1,2 +1,1 @@
-# alertpro.ca
-AlertPRO Website
+# AlertPRO

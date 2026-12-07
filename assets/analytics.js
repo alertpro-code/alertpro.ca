@@ -61,8 +61,9 @@
     const css = document.createElement('style');
     css.textContent = '.ap-privacy{position:fixed;z-index:9999;bottom:12px;left:12px;right:12px;max-width:740px;margin:auto;padding:14px 17px;background:#fff;color:#173247;border:1px solid #dbe3e5;border-radius:6px;box-shadow:0 4px 24px #17324733;font:14px/1.4 Arial,sans-serif;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.ap-privacy[hidden]{display:none}.ap-privacy p{flex:1 1 280px;margin:0}.ap-privacy a{text-decoration:underline}.ap-privacy button,.ap-privacy-link{font:inherit;cursor:pointer;border:1px solid #176780;background:#fff;color:#176780;padding:8px 12px;border-radius:4px}.ap-privacy button:first-of-type{background:#176780;color:#fff}.ap-privacy-link{margin:9px 0;font-size:12px}.ap-privacy-actions{display:flex;gap:8px;flex-wrap:wrap}';
     document.head.appendChild(css);
-    const banner = document.createElement('div'); banner.className = 'ap-privacy'; banner.setAttribute('role','region'); banner.setAttribute('aria-label','Analytics preferences');
-    banner.innerHTML = '<p>We use optional analytics to understand how our website is used. <a href="privacy.html">Privacy policy</a></p><div class="ap-privacy-actions"><button type="button">Accept analytics</button><button type="button">Decline</button></div>';
+    const banner = document.createElement('div'); banner.className = 'ap-privacy'; banner.setAttribute('role','region'); banner.setAttribute('aria-label','Cookie preferences');
+    css.textContent += '.ap-privacy{padding:10px 13px;gap:8px}.ap-privacy-actions{gap:8px}.ap-privacy button{min-height:40px}.ap-privacy button:first-of-type{background:#fff;color:#176780}@media(max-width:740px){.ap-privacy{bottom:8px;left:8px;right:8px;font-size:13px}.ap-privacy-actions{width:100%}.ap-privacy-actions button{flex:1}}';
+    banner.innerHTML = '<p>We use optional cookies to measure site usage (Google Analytics). <a href="privacy.html">Privacy policy</a></p><div class="ap-privacy-actions"><button type="button">Accept cookies</button><button type="button">Decline optional cookies</button></div>';
     const [accept, decline] = banner.querySelectorAll('button');
     accept.addEventListener('click',()=>{save('accepted');start();banner.hidden=true;});
     decline.addEventListener('click',()=>{save('declined');banner.hidden=true;stop();});

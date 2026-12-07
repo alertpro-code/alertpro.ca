@@ -4,4 +4,4 @@ Disallow: /landing.html
 Disallow: /allstate-whitby.html
 Disallow: /allstate-whitby-thankyou.html
 
-Sitemap: https://www.alertpro.ca/sitemap.xml
+Sitemap: https://alertpro.ca/sitemap.xml

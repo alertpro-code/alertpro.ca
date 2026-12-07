@@ -21,4 +21,24 @@ if(form){
 const picker=document.querySelector('#system-picker');
 if(picker)picker.addEventListener('submit',event=>{event.preventDefault();const needs=new FormData(picker).get('needs');location.href=`contact.html?${new URLSearchParams({plan:needs})}`});
 const calc=document.querySelector('#cost-form');
-if(calc){const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});calc.addEventListener('submit',event=>{event.preventDefault();const plan=Number(document.querySelector('#cost-plan').value),month=Number(document.querySelector('#period').value),other=Number(document.querySelector('#other-monthly').value),upfront=Number(document.querySelector('#other-upfront').value),ap=199+month*plan,comp=upfront+month*other,result=document.querySelector('#cost-result');result.replaceChildren();const title=document.createElement('h3');title.textContent=`${month}-month estimate`;result.append(title);const summary=document.createElement('div');summary.className='cost-summary';for(const [name,value] of [['AlertPRO',ap],['Your other option',comp]]){const row=document.createElement('div'),lbl=document.createElement('span'),amount=document.createElement('strong');lbl.textContent=name;amount.textContent=currency.format(value);row.append(lbl,amount);summary.append(row)}result.append(summary);const link=document.createElement('a');link.className='button primary';link.textContent='Request a personalized quote';link.href='contact.html';result.append(link);result.hidden=false})}
+if(calc){
+ const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}),plans={45:'Essentials',55:'Home Guard',62:'Total Protection'};
+ const result=document.querySelector('#cost-result');
+ const add=(tag,copy,parent=result)=>{const el=document.createElement(tag);el.textContent=copy;parent.append(el);return el};
+ calc.addEventListener('input',()=>{result.hidden=true});
+ calc.addEventListener('submit',event=>{
+  event.preventDefault();if(!calc.reportValidity())return;
+  const plan=Number(document.querySelector('#cost-plan').value),months=Number(document.querySelector('#period').value),other=Number(document.querySelector('#other-monthly').value),upfront=Number(document.querySelector('#other-upfront').value),ap=199+months*plan,comp=upfront+months*other,difference=Math.round((ap-comp)*100)/100;
+  result.replaceChildren();add('h3',`${months}-month estimated cost`);
+  const summary=document.createElement('div');summary.className='cost-summary';
+  for(const [name,value] of [['AlertPRO',ap],['Your other option',comp]]){const row=document.createElement('div');add('span',name,row);add('strong',currency.format(value),row);summary.append(row)}result.append(summary);
+  const comparison=difference>0?`AlertPRO is ${currency.format(difference)} more in total — the equivalent of ${currency.format(difference/months)} per month over this period.`:difference<0?`AlertPRO is ${currency.format(-difference)} less in total — the equivalent of ${currency.format(-difference/months)} per month over this period.`:'Both estimates are the same. Compare what each includes.';
+  add('p',comparison).style.fontWeight='600';
+  add('h3',`What your ${plans[plan]} plan includes`);
+  const features=['Qolsys IQ Panel 4 and standard alarm equipment included','24/7 professional monitoring and smartphone control','Professional installation and activation ($199 standard one-time charge)'];
+  if(plan>=55)features.push('One HD camera');if(plan===62)features.push('One supported automation device');
+  const list=document.createElement('ul');features.forEach(feature=>add('li',feature,list));result.append(list);
+  add('p','Compare the equipment, monitoring, installation, promotional rates and agreement terms in both written quotes. A lower price alone does not tell you whether the coverage is equivalent.');
+  const link=add('a','Review my quote with AlertPRO');link.className='button primary';link.href=`contact.html?${new URLSearchParams({plan:plans[plan]})}`;result.hidden=false;
+ });
+}

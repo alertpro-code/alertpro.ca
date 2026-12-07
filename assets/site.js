@@ -11,6 +11,7 @@ if(form){
   try{
    const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
    if(!response.ok)throw new Error('Request failed');
+   window.AlertPROAnalytics?.lead(plan.value,document.querySelector('#intent').value);
    result.textContent='Thank you. Your request has been received. An MHB representative will contact you to confirm the details.';result.hidden=false;submit.textContent='Request received';form.querySelectorAll('input,select,textarea,button').forEach(field=>field.disabled=true);
   }catch{
    result.textContent='We couldn’t send your request. Please try again or call 289 277 3306.';result.hidden=false;submit.disabled=false;submit.textContent='Send my quote request';sending=false;

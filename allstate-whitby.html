@@ -230,15 +230,8 @@
     .fade { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .4s ease; }
     .fade.in { opacity: 1; transform: none; }
   </style>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R57GSQ7X7H"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-R57GSQ7X7H');
-  </script>
-</head>
+
+<script defer src="assets/analytics.js"></script></head>
 <body>
 
 <!-- HEADER -->
@@ -534,6 +527,7 @@
       });
 
       if (response.ok) {
+        window.AlertPROAnalytics?.lead(null, null, "allstate_whitby");
         // Swap form for thank you state
         document.getElementById('partnerForm').style.display = 'none';
         document.querySelector('.form-title').style.display = 'none';

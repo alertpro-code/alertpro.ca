@@ -75,6 +75,7 @@
     document.addEventListener('click',event=>{
       const link=event.target.closest('a[href]'); if(!link) return;
       if(link.getAttribute('href').startsWith('tel:')) window.AlertPROAnalytics.event('phone_click');
+      else if(link.getAttribute('href').startsWith('mailto:')) window.AlertPROAnalytics.event('email_click');
       else {
         try {
           const url = new URL(link.href); const plan = planNames[url.searchParams.get('plan')];
@@ -83,7 +84,7 @@
       }
     });
     const select=document.querySelector('#plan');if(select) select.addEventListener('change',()=>{const plan=planNames[select.value];if(plan)window.AlertPROAnalytics.event('select_package',{package_type:plan});});
-    const picker=document.querySelector('#system-picker');if(picker)picker.addEventListener('submit',()=>{const plan=planNames[new FormData(picker).get('needs')];if(plan)window.AlertPROAnalytics.event('select_package',{package_type:plan});});
+    const picker=document.querySelector('#system-picker');if(picker)picker.addEventListener('submit',()=>{const plan=planNames[new FormData(picker).get('plan') || new FormData(picker).get('needs')];if(plan)window.AlertPROAnalytics.event('select_package',{package_type:plan});});
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -4,7 +4,12 @@ const form=document.querySelector('#form');
 if(form){
  const city=document.querySelector('#city'),plan=document.querySelector('#plan'),result=document.querySelector('#result'),params=new URLSearchParams(location.search),contactPreference=document.querySelector('#preference'),phone=document.querySelector('#phone'),submit=form.querySelector('button[type=submit]');
  for(const [field,key] of [[city,'city'],[plan,'plan']]){const value=params.get(key);if([...field.options].some(o=>o.value===value))field.value=value}
- const updatePhone=()=>{phone.required=contactPreference.value==='Phone'};contactPreference.addEventListener('change',updatePhone);updatePhone();
+ const email=document.querySelector('#email');
+ const updateContactFields=()=>{
+  phone.required=contactPreference.value==='Phone';
+  email.required=!phone.required;
+ };
+ contactPreference.addEventListener('change',updateContactFields);updateContactFields();
  let sending=false;
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(sending||!form.reportValidity())return;sending=true;submit.disabled=true;submit.textContent='Sending…';result.hidden=true;
@@ -18,8 +23,6 @@ if(form){
   }
  });
 }
-const picker=document.querySelector('#system-picker');
-if(picker)picker.addEventListener('submit',event=>{event.preventDefault();const needs=new FormData(picker).get('needs');location.href=`contact.html?${new URLSearchParams({plan:needs})}`});
 const calc=document.querySelector('#cost-form');
 if(calc){
  const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}),plans={45:'Essentials',55:'Home Guard',62:'Total Protection'};

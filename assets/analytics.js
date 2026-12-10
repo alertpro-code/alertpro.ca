@@ -29,7 +29,7 @@
       try { window.gtag('event',name,{...params,page_location:page,page_referrer:referrer,transport_type:'beacon'}); } catch (_) { /* Analytics must never interrupt the customer journey. */ }
     }
   };
-  const planNames = {'Essentials':'essentials','Home Guard':'home_guard','Total Protection':'total_protection','Existing system assessment':'existing_system','Commercial assessment':'commercial','Not sure yet':'not_sure'};
+  const planNames = {'Essentials':'essentials','Home Guard':'home_guard','Total Protection':'total_protection','Switching from another alarm company':'switching','Commercial assessment':'commercial','Not sure yet':'not_sure'};
   const intentNames = {'Send me a quote':'quote','I\'m ready to order':'order','I have a question':'question'};
   window.AlertPROAnalytics.lead = (plan, intent, source = 'contact') => {
     window.AlertPROAnalytics.event('generate_lead',{package_type:planNames[plan] || 'not_specified',inquiry_type:intentNames[intent] || 'quote',lead_source:source});

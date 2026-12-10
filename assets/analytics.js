@@ -23,7 +23,24 @@
     script.async = true; script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
     document.head.appendChild(script);
   };
+  const getSource = () => {
+    const host = referrer && referrer !== location.origin ? new URL(referrer).hostname : '';
+    const medium = new URLSearchParams(location.search).get('utm_medium') || '';
+    const channel = /^(cpc|ppc|paidsearch|paid_search)$/i.test(medium) ? 'paid_search'
+      : /^(organic|maps|referral|email|social)$/i.test(medium) ? medium.toLowerCase()
+      : /(^|[.])(google|bing|yahoo)[.]/i.test(host) ? 'organic_search'
+      : host ? 'referral' : 'direct_or_unknown';
+    const source = {channel, detail: [channel, location.pathname, host].filter(Boolean).join(' | ')};
+    try {
+      const key = 'alertpro-lead-source';
+      const previous = JSON.parse(sessionStorage.getItem(key));
+      if (previous && !host && !medium) return previous;
+      sessionStorage.setItem(key, JSON.stringify(source));
+    } catch (_) { /* Use current-page attribution if storage is unavailable. */ }
+    return source;
+  };
   window.AlertPROAnalytics = {
+    source: getSource(),
     event(name, params = {}) {
       if (!enabled) return;
       try { window.gtag('event',name,{...params,page_location:page,page_referrer:referrer,transport_type:'beacon'}); } catch (_) { /* Analytics must never interrupt the customer journey. */ }
@@ -38,7 +55,7 @@
   const init = () => {
     document.addEventListener('click',event=>{
       const link=event.target.closest('a[href]'); if(!link) return;
-      if(link.getAttribute('href').startsWith('tel:')) window.AlertPROAnalytics.event('phone_click',{link_location:link.closest('.mobile-cta')?'mobile_bar':link.closest('header')?'header':link.closest('footer')?'footer':'page_content'});
+      if(link.getAttribute('href').startsWith('tel:')) window.AlertPROAnalytics.event('phone_click',{lead_source:window.AlertPROAnalytics.source.channel,link_location:link.closest('.mobile-cta')?'mobile_bar':link.closest('header')?'header':link.closest('footer')?'footer':'page_content'});
       else if(link.getAttribute('href').startsWith('mailto:')) window.AlertPROAnalytics.event('email_click');
       else {
         try {

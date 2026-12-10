@@ -4,7 +4,6 @@
 
 ## What AlertPRO offers
 - Home alarm monitoring plans from $45/month (Essentials $45, Home Guard $55, Total Protection $62). Standard equipment is included: Qolsys IQ Panel 4 touchscreen, two door/window sensors, one motion sensor, app control, cellular and battery backup. Standard installation and activation is $199 before tax. Written quote confirms equipment, taxes and agreement terms.
-- Switching or taking over monitoring for an existing alarm system, after an equipment assessment.
 - Business (commercial) security and monitoring assessments.
 - Optional add-ons such as extra sensors, HD cameras, automation devices and water-leak detection.
 
@@ -20,7 +19,6 @@ Durham Region (Whitby, Oshawa, Ajax, Pickering, Clarington/Bowmanville) and the 
 - Home: https://alertpro.ca/
 - Plans and pricing: https://alertpro.ca/packages.html
 - Home security: https://alertpro.ca/home-security.html
-- Switch your alarm monitoring: https://alertpro.ca/alarm-monitoring-takeover.html
 - Business security: https://alertpro.ca/commercial-security.html
 - Service areas (Durham and GTA): https://alertpro.ca/service-areas.html
 - Whitby: https://alertpro.ca/home-security-whitby.html

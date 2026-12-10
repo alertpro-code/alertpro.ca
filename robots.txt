@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /landing.html
-Disallow: /allstate-whitby.html
-Disallow: /allstate-whitby-thankyou.html
 
 Sitemap: https://alertpro.ca/sitemap.xml

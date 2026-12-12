@@ -43,7 +43,7 @@ if(form){
 }
 const calc=document.querySelector('#cost-form');
 if(calc){
- const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}),plans={45:'Essentials',55:'Home Guard',62:'Total Protection'};
+ const currency=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}),plans={45:'Essentials',55:'Home Guard',65:'Total Protection'};
  const result=document.querySelector('#cost-result');
  const add=(tag,copy,parent=result)=>{const el=document.createElement(tag);el.textContent=copy;parent.append(el);return el};
  calc.addEventListener('input',()=>{result.hidden=true});
@@ -57,7 +57,7 @@ if(calc){
   add('p',comparison).style.fontWeight='600';
   add('h3',`What your ${plans[plan]} plan includes`);
   const features=['Qolsys IQ Panel 4 and standard alarm equipment included','24/7 professional monitoring and smartphone control','Professional installation and activation ($199 standard one-time charge)'];
-  if(plan>=55)features.push('One HD camera');if(plan===62)features.push('One supported automation device');
+  if(plan>=55)features.push('One HD camera');if(plan===65)features.push('One supported automation device');
   const list=document.createElement('ul');features.forEach(feature=>add('li',feature,list));result.append(list);
   add('p','Compare the equipment, monitoring, installation, promotional rates and agreement terms in both written quotes. A lower price alone does not tell you whether the coverage is equivalent.');
   const link=add('a','Review my quote with AlertPRO');link.className='button primary';link.href=`contact.html?${new URLSearchParams({plan:plans[plan]})}`;result.hidden=false;

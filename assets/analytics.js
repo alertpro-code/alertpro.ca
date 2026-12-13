@@ -26,7 +26,9 @@
   const getSource = () => {
     const host = referrer && referrer !== location.origin ? new URL(referrer).hostname : '';
     const medium = new URLSearchParams(location.search).get('utm_medium') || '';
+    const aiSource = /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)$/i.test(host);
     const channel = /^(cpc|ppc|paidsearch|paid_search)$/i.test(medium) ? 'paid_search'
+      : aiSource ? 'ai_referral'
       : /^(organic|maps|referral|email|social)$/i.test(medium) ? medium.toLowerCase()
       : /(^|[.])(google|bing|yahoo)[.]/i.test(host) ? 'organic_search'
       : host ? 'referral' : 'direct_or_unknown';
@@ -59,7 +61,9 @@
       else if(link.getAttribute('href').startsWith('mailto:')) window.AlertPROAnalytics.event('email_click');
       else {
         try {
-          const url = new URL(link.href); const plan = planNames[url.searchParams.get('plan')];
+          const url = new URL(link.href);
+          if (url.hostname === 'g.page' && url.pathname.endsWith('/review')) window.AlertPROAnalytics.event('review_link_click');
+          const plan = planNames[url.searchParams.get('plan')];
           if(url.origin===location.origin && url.pathname.endsWith('/contact.html') && plan) window.AlertPROAnalytics.event('select_package',{package_type:plan});
         } catch (_) {}
       }

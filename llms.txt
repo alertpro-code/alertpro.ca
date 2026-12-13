@@ -1,9 +1,11 @@
 # AlertPRO
 
-> AlertPRO sells and installs professionally monitored home and business alarm systems in Whitby, Oshawa, Ajax, Pickering, Clarington (Bowmanville) and across Durham Region and the Greater Toronto Area, Ontario, Canada. Alarm signals are handled 24/7 by a ULC-listed monitoring centre.
+> AlertPRO installs new, professionally monitored alarms in Toronto and the Greater Toronto Area, Ontario, Canada. Switching providers includes a new system. Alarm monitoring operates 24/7 through a ULC-listed monitoring centre.
 
 ## What AlertPRO offers
-- Home alarm monitoring plans from $40/month on a 5-year monitoring agreement, or from $45/month on a 3-year agreement (Essentials from $40 / $45, Home Guard from $50 / $55, Total Protection from $60 / $65; 5-year price first, then 3-year price). 5-year prices need a 5-year monitoring agreement; 3-year prices are on a 3-year agreement. Installation and activation $199. Prices before HST; extra devices are quoted in writing. Standard equipment is included: Qolsys IQ Panel 4 touchscreen, two door/window sensors, one motion sensor, app control, cellular and battery backup. Standard installation and activation is $199 before tax. Written quote confirms equipment, taxes and agreement terms.
+- Starting monthly prices on 5-year / 3-year agreements in CAD before HST are Essentials $40 / $45, Home Guard $50 / $55 and Total Protection $60 / $65.
+- Standard installation and activation cost $199 once. Extra equipment is quoted separately. Standard equipment includes a Qolsys IQ Panel 4 touchscreen, two door or window sensors, one motion sensor, app control, cellular and battery backup.
+- Home Guard adds one HD camera. Total Protection includes the camera and one supported automation device.
 - Business (commercial) alarm monitoring from $45/month (Business Alarm $45, Business Alarm + Camera $55, Business Video $75), plus business security assessments.
 - Optional add-ons such as extra sensors, HD cameras, automation devices and water-leak detection.
 
@@ -21,11 +23,21 @@ Durham Region (Whitby, Oshawa, Ajax, Pickering, Clarington/Bowmanville) and the 
 - Home security: https://alertpro.ca/home-security.html
 - Business security: https://alertpro.ca/commercial-security.html
 - Service areas (Durham and GTA): https://alertpro.ca/service-areas.html
+- Toronto: https://alertpro.ca/home-security-toronto.html
+- Mississauga: https://alertpro.ca/home-security-mississauga.html
+- Brampton: https://alertpro.ca/home-security-brampton.html
+- Vaughan: https://alertpro.ca/home-security-vaughan.html
+- Richmond Hill: https://alertpro.ca/home-security-richmond-hill.html
+- Oakville: https://alertpro.ca/home-security-oakville.html
+- Newmarket: https://alertpro.ca/home-security-newmarket.html
 - Whitby: https://alertpro.ca/home-security-whitby.html
 - Oshawa: https://alertpro.ca/home-security-oshawa.html
 - Ajax: https://alertpro.ca/home-security-ajax.html
 - Pickering: https://alertpro.ca/home-security-pickering.html
-- Bowmanville / Clarington: https://alertpro.ca/home-security-bowmanville.html
+- Clarington / Bowmanville: https://alertpro.ca/home-security-bowmanville.html
+- Scarborough: https://alertpro.ca/home-security-scarborough.html
+- Markham: https://alertpro.ca/home-security-markham.html
+- Switching companies: https://alertpro.ca/alarm-monitoring-takeover.html
 - What alarm monitoring costs: https://alertpro.ca/home-security-cost.html
 - Monitoring FAQ: https://alertpro.ca/monitoring-faq.html
 - Alarm monitoring vs camera alerts: https://alertpro.ca/home-security-guide.html

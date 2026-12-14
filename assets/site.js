@@ -12,8 +12,8 @@ if(form){
  const updateIntent=()=>{
   submit.textContent=isInstallation()?'Request installation':intent.value==='I have a question'?'Send my question':'Send my quote request';
   nextStep.textContent=isInstallation()
-   ? 'An AlertPRO representative will contact you to confirm your order and arrange an installation date. No payment is collected here.'
-   : 'An AlertPRO representative will contact you to confirm next steps. No payment or commitment required.';
+   ? 'Your request does not book an appointment or commit you to a payment.'
+   : 'No payment or commitment required.';
  };
  intent.addEventListener('change',updateIntent);
  updateIntent();
@@ -36,7 +36,7 @@ if(form){
    const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
    if(!response.ok)throw new Error('Request failed');
    window.AlertPROAnalytics?.lead(plan.value,requestedIntent,source?.channel);
-   result.textContent=installation?'Installation request received. An AlertPRO representative will contact you to confirm your order and arrange a date.':'Request received. An AlertPRO representative will contact you to confirm the details.';result.hidden=false;submit.textContent='Request received';form.querySelectorAll('input,select,textarea,button').forEach(field=>field.disabled=true);
+   result.textContent=installation?'Installation request received. MHB Security will contact you to discuss the quote and an installation date. No appointment is booked yet.':'Request received. MHB Security may call or email you to follow up.';result.hidden=false;submit.textContent='Request received';form.querySelectorAll('input,select,textarea,button').forEach(field=>field.disabled=true);
   }catch{
    result.textContent='We couldn’t send your request. Please try again or call 289 277 3306.';result.hidden=false;submit.disabled=false;updateIntent();sending=false;
   }

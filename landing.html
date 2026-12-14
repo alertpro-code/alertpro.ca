@@ -180,7 +180,14 @@
     .ty-call:hover { background: #1a1d24; }
   </style>
 
-<script defer src="assets/analytics.js?v=20261210-quote"></script></head>
+<script defer src="assets/analytics.js?v=20261210-quote"></script><style>
+.request-consent {color:#173247;margin:10px 0 14px;text-align:left}
+.request-consent label.consent {display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;font-weight:400;cursor:pointer}
+.request-consent label.consent input[type=checkbox] {flex:0 0 20px;width:20px;height:20px;min-height:0;margin:1px 0 0;accent-color:#176780;cursor:pointer}
+.request-consent p {margin:7px 0 0 30px;color:#415966;font-size:13px;line-height:1.55}
+.request-consent a {color:#105c73;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
 <body>
 
 <header class="topbar">
@@ -230,7 +237,7 @@
     <div class="form-card">
       <div class="form-eyebrow">Free Quote — No Obligation</div>
       <div class="form-title">See what it costs to protect your home</div>
-      <div class="form-sub">We'll follow up on your request. Honest advice. No pressure.</div>
+      <div class="form-sub">Our sales and installation partner, MHB Security, will follow up.</div>
       <form action="https://formspree.io/f/mojkjnpa" method="POST" id="quoteForm">
         <input type="hidden" name="_subject" value="New Lead — Google Ads" />
         <div class="field-row">
@@ -265,18 +272,24 @@
             <option>Other</option>
           </select>
         </div>
+<div class="request-consent">
+  <label class="consent"><input type="checkbox" name="consent" value="yes" required autocomplete="off"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Website Terms</a> and authorize AlertPRO to share my contact details and request with <strong>MHB Security</strong> so it can follow up by phone or email.</span></label>
+  <p>MHB Security handles sales, contracts, payments and installation. <a href="terms.html#roles" target="_blank" rel="noopener">Who does what</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+  <input type="hidden" name="consent_version" value="2026-12-13-v1">
+  <input type="hidden" name="consent_scope" value="Website Terms and sharing contact details and this request with MHB Security for follow-up on this request">
+</div>
         <button type="submit" class="submit-btn" id="submitBtn">Get My Quote →</button>
       </form>
 
       <!-- THANK YOU STATE -->
       <div id="thankYouState" style="display:none;">
         <div class="ty-icon">✅</div>
-        <div class="ty-title">Got it — we'll call you today.</div>
-        <p class="ty-body">Your quote request is in. <strong>An AlertPRO representative will contact you</strong> — we'll walk you through pricing and get you booked if it's a fit.</p>
+        <div class="ty-title">Your request is in.</div>
+        <p class="ty-body">Expect a call from <strong>MHB Security</strong> about your quote. You decide whether to proceed.</p>
         <div class="ty-steps">
-          <div class="ty-step"><div class="ty-num">1</div><div class="ty-text">We contact you to confirm your details and answer any questions.</div></div>
-          <div class="ty-step"><div class="ty-num">2</div><div class="ty-text">If you're ready, we book your install — usually within the same week.</div></div>
-          <div class="ty-step"><div class="ty-num">3</div><div class="ty-text">A professional technician installs your system. You're monitored 24/7 from day one.</div></div>
+          <div class="ty-step"><div class="ty-num">1</div><div class="ty-text">MHB Security confirms the details and answers your questions.</div></div>
+          <div class="ty-step"><div class="ty-num">2</div><div class="ty-text">If you proceed, you sign an agreement with MHB Security and arrange installation.</div></div>
+          <div class="ty-step"><div class="ty-num">3</div><div class="ty-text">MHB Security installs your system. A third-party ULC-listed centre handles monitoring once activated.</div></div>
         </div>
         <a href="tel:2892773306" class="ty-call">📞 Can't wait? Call us: 289-277-3306</a>
       </div>
@@ -320,7 +333,7 @@
       <div class="section-title">From first call to fully<br>protected.</div>
     </div>
     <div class="steps-row">
-      <div class="step fade"><div class="step-num">1</div><div class="step-title">Get a Quote</div><p class="step-desc">Fill out the form or call. We follow up with honest advice — no pressure, no script.</p></div>
+      <div class="step fade"><div class="step-num">1</div><div class="step-title">Get a Quote</div><p class="step-desc">Fill out the form or call to request your quote from MHB Security.</p></div>
       <div class="step fade"><div class="step-num">2</div><div class="step-title">Book Your Install</div><p class="step-desc">Pick a time that works. Most installations happen within the same week you reach out.</p></div>
       <div class="step fade"><div class="step-num">3</div><div class="step-title">Get Installed</div><p class="step-desc">A professional technician installs everything, tests every sensor, and walks you through the app.</p></div>
       <div class="step fade"><div class="step-num">4</div><div class="step-title">Stay Protected</div><p class="step-desc">Your system goes live with 24/7 monitoring. You receive full account details and you're covered.</p></div>
@@ -346,7 +359,7 @@
 <section class="bottom-cta">
   <div class="bottom-cta-inner">
     <h2>Get a brand-new<br>monitored alarm system.</h2>
-    <p>Fill out the form at the top of this page or call us directly. No obligations. We'll tell you exactly what it costs before you commit to anything.</p>
+    <p>Fill out the form at the top of this page or call us directly. No obligations. MHB Security confirms your costs before you decide.</p>
     <div class="cta-btns">
       <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="btn-red">Get My Quote →</a>
       <a href="tel:2892773306" class="btn-outline">📞 289-277-3306</a>
@@ -355,13 +368,14 @@
 </section>
 
 <footer class="lp-footer">
-  © 2026 AlertPRO, <span data-nosnippet>a division of MHB Security</span> · <a href="mailto:sales@alertpro.ca">sales@alertpro.ca</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
+  © 2026 AlertPRO · <a href="terms.html#roles">Who provides your service?</a> · <a href="mailto:sales@alertpro.ca">sales@alertpro.ca</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Website Terms</a>
 </footer>
 
 <script>
   // AJAX form submission
   document.getElementById('quoteForm').addEventListener('submit', async function(e) {
     e.preventDefault();
+    if (!this.reportValidity()) return;
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
     btn.textContent = 'Submitting…';

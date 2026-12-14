@@ -1,0 +1,60 @@
+.assessment {background:var(--paper)}
+.assessment-grid {display:grid;grid-template-columns:1fr 1.16fr;align-items:start;gap:6%;padding-block:clamp(42px,6vw,88px)}
+.assessment h1 {font-size:clamp(44px,4.9vw,68px)}
+.assessment h2 {font-size:clamp(28px,3vw,38px)}
+.assessment a:not(.button),.assessment .back,#home-setup-fee a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.assessment .back {background:none;border:none;padding:8px 0;cursor:pointer;font-size:15px;font-weight:bold}
+.assessment legend:focus,#suggestion:focus {outline:none}
+#assessment-intro,#recommendation {padding-top:20px;max-width:490px}
+#assessment-intro p:not(.eyebrow,.aside-note),#monthly {font-size:19px;line-height:1.5}
+#monthly {font-weight:600;color:var(--accent)}
+.assessment .aside-note {font-size:14px;margin-bottom:0}
+.assessment-panel {background:white;border:1px solid var(--line);border-radius:6px;padding:clamp(24px,3.1vw,44px)}
+#step {margin-bottom:4px}
+.assessment progress {width:100%;height:5px;display:block;appearance:none;border:0;background:var(--line);margin-bottom:24px}
+.assessment progress::-webkit-progress-bar {background:var(--line)}
+.assessment progress::-webkit-progress-value {background:var(--accent)}
+.assessment progress::-moz-progress-bar {background:var(--accent)}
+.assessment fieldset {border:none;padding:0;margin:0;min-width:0}
+.assessment legend {font-size:clamp(22px,2vw,28px);font-weight:bold;letter-spacing:-.03em;line-height:1.2;margin:0 0 20px;padding:0}
+.assessment .choice {font-size:16px;line-height:1.35;padding:15px 12px}
+.assessment .choice:hover {border-color:var(--accent)}
+.assessment-actions,.voucher {display:flex;align-items:center;gap:24px;margin-top:12px}
+.assessment-actions .button {width:auto;min-width:128px;margin-left:auto}
+#tips {padding-left:20px;color:var(--muted)}
+#tips li {padding-left:4px;margin:10px 0}
+#waiver .button {width:100%;margin:0 0 10px}
+.voucher {background:var(--paper);padding:10px 16px;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+#voucher-code {font:700 20px monospace;user-select:all}
+#save-offer {display:block;text-align:center;padding:7px 0 16px;font-weight:600;font-size:15px}
+#home-setup-fee {margin:0 0 8px;color:var(--muted);font-size:14px}
+#offer-status:not(:empty) {display:block;border-left:3px solid var(--accent);background:#e6f1f2;color:var(--ink);font-weight:600;padding:10px 12px;overflow-wrap:anywhere}
+#code-help {margin-bottom:7px;color:var(--ink)}
+.quote-layout>* {min-width:0}
+.quote-layout select {max-width:100%;min-width:0}
+@media(max-width:740px) {
+  body:has(.assessment) {padding-bottom:0}
+  .assessment-grid {display:block;padding:24px 5% 32px}
+  #assessment-intro,#recommendation {padding-top:0;margin-bottom:20px;max-width:none}
+  .assessment .eyebrow {font-size:11px;margin-bottom:8px}
+  .assessment h1 {font-size:clamp(31px,8vw,42px);margin-bottom:10px}
+  #assessment-intro br {display:none}
+  #assessment-intro p:not(.eyebrow,.aside-note),#monthly {font-size:16px;margin-bottom:10px}
+  .assessment .aside-note {font-size:13px}
+  .assessment-panel {padding:20px 16px}
+  .assessment progress {margin-bottom:18px}
+  .assessment .choice {font-size:15px;padding:12px 9px;gap:8px}
+  .assessment legend {margin-bottom:15px}
+  .assessment-actions .button {flex:1}
+  #voucher-code {font-size:18px}
+  .voucher {padding:8px 12px}
+}
+#plan-notes {margin:0;border:0;padding:0}
+#plan-notes summary {font-size:16px;line-height:1.4;cursor:pointer;color:var(--accent);font-weight:bold;padding:5px 0}
+#plan-notes p {margin-top:10px;padding:0}
+#plan-notes summary:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:740px) {
+  #recommendation {margin-bottom:10px}
+  #plan-notes summary {font-size:15px}
+  #waiver p:not(.eyebrow,.aside-note) {font-size:15px;margin-bottom:12px}
+}

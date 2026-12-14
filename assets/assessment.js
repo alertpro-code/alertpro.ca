@@ -25,6 +25,7 @@
   const survey = el('assessment-form');
   if (survey) {
     const questions = [...survey.querySelectorAll('fieldset')];
+    const feedback = el('assessment-feedback');
     const back = survey.querySelector('.back');
     const next = survey.querySelector('[type="submit"]');
     const bar = document.querySelector('#questions progress');
@@ -96,6 +97,7 @@
       el('save-offer').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(receipt);
       el('assessment-intro').hidden = el('questions').hidden = true;
       el('recommendation').hidden = el('waiver').hidden = false;
+      if (feedback) feedback.hidden = false;
       el('suggestion').focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'instant'});
     }
@@ -111,6 +113,7 @@
     el('revise').addEventListener('click', () => {
       el('assessment-intro').hidden = el('questions').hidden = false;
       el('recommendation').hidden = el('waiver').hidden = true;
+      if (feedback) feedback.hidden = true;
       showStep(0);
     });
     el('copy').addEventListener('click', async () => {

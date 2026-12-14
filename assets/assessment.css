@@ -58,3 +58,12 @@
   #plan-notes summary {font-size:15px}
   #waiver p:not(.eyebrow,.aside-note) {font-size:15px;margin-bottom:12px}
 }
+#assessment-feedback {background:white;border-block:1px solid var(--line)}
+.feedback-content {display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:38px}
+.feedback-content h2 {font-size:clamp(24px,2.4vw,32px);margin-bottom:10px}
+.feedback-content p {max-width:680px;margin-bottom:10px}
+.feedback-content .button {gap:10px;flex-shrink:0}
+@media(max-width:740px) {
+  .feedback-content {display:block;padding:26px 5%}
+  .feedback-content .button {margin-top:18px;width:100%}
+}

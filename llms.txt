@@ -1,6 +1,6 @@
 # AlertPRO
 
-> AlertPRO installs new, professionally monitored alarms in Toronto and the Greater Toronto Area, Ontario, Canada. Switching providers includes a new system. Alarm monitoring operates 24/7 through a ULC-listed monitoring centre.
+> AlertPRO helps visitors compare plans and request quotes for new, professionally monitored alarms in Toronto and the Greater Toronto Area, Ontario, Canada. Switching providers includes a new system. Alarm monitoring operates 24/7 through a ULC-listed monitoring centre.
 
 ## What AlertPRO offers
 - Starting monthly prices on 5-year / 3-year agreements in CAD before HST are Essentials $40 / $45, Home Guard $50 / $55 and Total Protection $60 / $65.

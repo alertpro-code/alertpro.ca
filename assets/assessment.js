@@ -84,8 +84,8 @@
     text('Or call 289 277 3306 and mention your code.', 50, 545, 15, accent);
     rect(24, 570, 352, 1, '0.812 0.871 0.875');
     text('Monthly monitoring and applicable HST still apply.', 24, 596, 13.5, muted);
-    text('We quote optional equipment and non-standard', 24, 615, 13.5, muted);
-    text('work separately.', 24, 634, 13.5, muted);
+    text('Optional equipment and non-standard', 24, 615, 13.5, muted);
+    text('work are quoted separately.', 24, 634, 13.5, muted);
     text('Offer terms', 303, 634, 13.5, accent, 'Bold');
 
     // PDF object offsets are byte positions. Blob.size counts both PDF syntax
@@ -180,7 +180,7 @@
       const tips = [
         {
           new: 'Ask your installer to walk you through arming the system and using the app.',
-          move: 'AlertPRO installs a new system. Ask what to do with the old equipment before your appointment.',
+          move: 'Your plan includes a new system. Ask what to do with the old equipment before your appointment.',
           switch: 'Check your current contract end date and arrange installation before cancelling your existing monitoring.'
         }[answer('start')],
         {
